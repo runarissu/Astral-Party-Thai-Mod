@@ -3,12 +3,34 @@
 # Supports Astral Party 3.3.0+ (INT) — game 3.3.0 moved the Addressables
 # cache from LocalLow into the game installation folder.
 
+param(
+    [switch]$Check,
+    [switch]$Force
+)
+
 $ErrorActionPreference = "Stop"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-# Check admin rights - exit if not admin
+function Get-Sha256($path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
+function Get-DllBundleState($dst, $entry) {
+    if (-not (Test-Path -LiteralPath $dst -PathType Leaf)) { return "missing" }
+    $h = Get-Sha256 $dst
+    if ($h -eq $entry.mod_sha256) { return "mod" }
+    if ($h -eq $entry.vanilla_sha256) { return "vanilla" }
+    return "unknown"
+}
+function Read-BundleHashes($dir) {
+    $path = Join-Path $dir "_bundle_hashes.json"
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing bundles\hotupdate_dll\_bundle_hashes.json. Re-download the mod." }
+    Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+}
+function Test-SameFile($a, $b) {
+    (Test-Path -LiteralPath $a -PathType Leaf) -and (Test-Path -LiteralPath $b -PathType Leaf) -and ((Get-Sha256 $a) -eq (Get-Sha256 $b))
+}
+
+# Check admin rights - exit if not admin (-Check is read-only and does not need admin)
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-if (-not $isAdmin) {
+if (-not $isAdmin -and -not $Check) {
     Write-Host "This installer requires Administrator privileges." -ForegroundColor Red
     Write-Host "Right-click install.bat and select 'Run as administrator'." -ForegroundColor Yellow
     exit 1
@@ -67,6 +89,28 @@ if (-not $gameCache) {
 }
 Write-Host "  OK ($gameCache)" -ForegroundColor Green
 
+# Read-only status report (no files are written). Exit 0 only when the mod is current.
+if ($Check) {
+    $hashes = Read-BundleHashes (Join-Path $scriptDir "bundles\hotupdate_dll")
+    $relPaths = Get-Content (Join-Path $scriptDir "bundles\hotupdate_dll\_cache_paths.txt") | Where-Object { $_.Trim() } | ForEach-Object { $_.Trim() }
+    $allGood = $true
+    foreach ($relPath in $relPaths) {
+        $state = Get-DllBundleState (Join-Path $gameCache "$relPath\__data") $hashes.$relPath
+        Write-Host "  DLL bundle $relPath : $state"
+        if ($state -ne "mod") { $allGood = $false }
+    }
+    $tsvOk = Test-SameFile (Join-Path $scriptDir "data\clean_thai.tsv") (Join-Path $localLow "clean_thai.tsv")
+    $xmlOk = Test-SameFile (Join-Path $scriptDir "data\localization_Thai.xml") (Join-Path $localLow "localization_Thai.xml")
+    Write-Host "  clean_thai.tsv      : $(if ($tsvOk) { 'current' } else { 'stale or missing' })"
+    Write-Host "  localization_Thai.xml: $(if ($xmlOk) { 'current' } else { 'stale or missing' })"
+    if ($tsvOk -and $xmlOk -and $allGood) {
+        Write-Host "Mod status: installed and current" -ForegroundColor Green
+        exit 0
+    }
+    Write-Host "Mod status: NOT fully installed (run install.ps1 as Administrator)" -ForegroundColor Yellow
+    exit 1
+}
+
 # --- [2/6] Install font ---
 Write-Host ""
 Write-Host "[2/6] Installing Thai font (Prompt-Regular)..." -ForegroundColor Yellow
@@ -119,14 +163,9 @@ Write-Host "[4/6] Installing modded game bundles..." -ForegroundColor Yellow
 # DLL bundle (hotupdate) - font redirect + translation cache + pair adjustments
 # Read cache paths from manifest (supports game updates that change cache paths)
 $dllManifest = Join-Path $scriptDir "bundles\hotupdate_dll\_cache_paths.txt"
-if (Test-Path $dllManifest) {
-    $dllPaths = Get-Content $dllManifest | Where-Object { $_.Trim() } | ForEach-Object { $_.Trim() }
-} else {
-    # Fallback to known paths
-    $dllPaths = @(
-        "57a198703b66364d5420d39c0d251747\8302f74eb5709ce1eef6099b1e7fe1e3"
-    )
-}
+if (-not (Test-Path $dllManifest)) { throw "Missing bundles\hotupdate_dll\_cache_paths.txt. Re-download the mod." }
+$dllPaths = Get-Content $dllManifest | Where-Object { $_.Trim() } | ForEach-Object { $_.Trim() }
+$hashes = Read-BundleHashes (Join-Path $scriptDir "bundles\hotupdate_dll")
 $dllInstalled = 0
 foreach ($relPath in $dllPaths) {
     $dllBundleSrc = Join-Path $scriptDir "bundles\hotupdate_dll\$relPath\__data"
@@ -137,6 +176,14 @@ foreach ($relPath in $dllPaths) {
             Write-Host "  Your game version may not match this mod (requires Astral Party 3.3.0)." -ForegroundColor Yellow
             Write-Host "  Update the game on Steam, launch it once, then re-run the installer." -ForegroundColor Yellow
             exit 1
+        }
+        $entry = $hashes.$relPath
+        if (-not $entry) { throw "No hash record for $relPath. Re-download the mod." }
+        if ((Get-Sha256 $dllBundleSrc) -ne $entry.mod_sha256) { throw "Bundle $relPath does not match its build record. Re-download the mod." }
+        $state = Get-DllBundleState $dllBundleDst $entry
+        if ($state -eq "unknown") {
+            if (-not $Force) { throw "Game bundle $relPath is not the known vanilla or mod build (the game likely updated). Wait for a mod update, or re-run with -Force to overwrite." }
+            Write-Host "  WARNING: overwriting unrecognized bundle $relPath (-Force)" -ForegroundColor Yellow
         }
         # Backup original on first install
         $origBackup = Join-Path (Split-Path -Parent $dllBundleDst) "__data.original.bak"
