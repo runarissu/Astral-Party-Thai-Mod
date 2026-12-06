@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/hero.jpg" alt="Astral Party" width="640">
 </p>
 
@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  รองรับเวอร์ชั่น <strong>V3.3.0</strong> (INT, catalog refresh 12 พ.ย. 2026) · Mod package v1.4.1
+  รองรับเวอร์ชั่น <strong>V3.3.0</strong> (INT, catalog refresh 12 พ.ย. 2026) · Mod package v1.4.2
 </p>
 
 <p align="center">
-  <a href="Astral-Party-Thai-Mod-v1.4.1.zip">ดาวน์โหลด ZIP v1.4.1</a> ·
+  <a href="../../releases/tag/v1.4.2">ดาวน์โหลด v1.4.2 (.exe)</a> ·
   <a href="../../releases">Tagged releases</a>
 </p>
 
@@ -48,7 +48,16 @@
 
 ---
 
-## วิธีติดตั้ง
+## วิธีใช้งาน (v1.4.2)
+
+1. ดาวน์โหลด `Astral-Party-Thai-v1.4.2.exe` จาก [Releases](../../releases)
+2. ดับเบิลคลิกไฟล์ แล้วกด **เล่นเกม** (ครั้งแรกจะมีหน้าต่างขอสิทธิ์ผู้ดูแลระบบ)
+3. เกมจะเปิดเป็นภาษาไทย
+
+- เปิดเกมจาก Steam โดยตรงจะเป็นภาษาเดิม เพื่อให้เล่นแบบต้นฉบับได้เสมอ
+- ปุ่มใน launcher: **อัปเดต** (เช็กเวอร์ชันใหม่), **ตรวจไฟล์เกม**, **ตั้งค่า**, **บันทึก**, **โฟลเดอร์เกม**, **ถอนม็อด** (กลับเป็นภาษาเดิม)
+
+## วิธีติดตั้งแบบ ZIP (ขั้นสูง)
 
 ### ข้อกำหนด
 
@@ -77,6 +86,13 @@
 | 4/6 | ติดตั้ง DLL + Localization | แพตช์ DLL bundle (font redirect + cache + FairyGUI hook) และ Thai XML |
 | 5/6 | Inject Thai fonts ใน cache | แทนที่ remote-catalog font bundles ด้วย Thai clones |
 | 6/6 | ติดตั้ง TMP font bundles | วาง Thai TMP fonts ใน StreamingAssets |
+
+## มีอะไรใหม่ใน v1.4.2
+
+- Launcher เดียวจบ (`Astral-Party-Thai-v1.4.2.exe`) แทนการติดตั้งด้วยมือ
+- แปลไทยทำงานเฉพาะเมื่อเปิดผ่าน launcher ไฟล์แปลไม่ค้างในเครื่องตอนเล่นจาก Steam
+- ฟอนต์ IBM Plex Sans Thai ใน launcher และตรวจอัปเดตม็อดจาก GitHub
+- DLL patcher มี scope gate และ pin hash ของต้นฉบับ (กันการแก้ที่ไม่ได้ตั้งใจ)
 
 ## มีอะไรใหม่ใน v1.4.1
 

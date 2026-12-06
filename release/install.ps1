@@ -1,11 +1,12 @@
-# Astral Party Thai Mod v1.4.1 - One-Click Installer
+﻿# Astral Party Thai Mod v1.4.1 - One-Click Installer
 # Usage: Double-click install.bat
 # Supports Astral Party 3.3.0+ (INT) — game 3.3.0 moved the Addressables
 # cache from LocalLow into the game installation folder.
 
 param(
     [switch]$Check,
-    [switch]$Force
+    [switch]$Force,
+    [string]$GameDir
 )
 
 $ErrorActionPreference = "Stop"
@@ -16,6 +17,7 @@ function Get-DllBundleState($dst, $entry) {
     if (-not (Test-Path -LiteralPath $dst -PathType Leaf)) { return "missing" }
     $h = Get-Sha256 $dst
     if ($h -eq $entry.mod_sha256) { return "mod" }
+    if ($entry.previous_mod_sha256 -contains $h) { return "outdated" }
     if ($h -eq $entry.vanilla_sha256) { return "vanilla" }
     return "unknown"
 }
@@ -69,7 +71,7 @@ function Find-GameDir {
 }
 
 Write-Host "[1/6] Checking game installation..." -ForegroundColor Yellow
-$gameDir = Find-GameDir
+$gameDir = if ($GameDir) { $GameDir } else { Find-GameDir }
 
 # Game 3.3.0+ stores downloaded Addressables inside the game install;
 # older versions used LocalLow. Prefer the active in-game location.
@@ -202,7 +204,7 @@ if ($dllInstalled -gt 0) {
 }
 
 # Localization bundle (Thai XML) - install to all available paths
-$locBundleSrc = Join-Path $scriptDir "bundles\localization"
+$locBundleSrc = Join-Path $scriptDir "session\none"  # localization is swapped in only while the launcher runs the game
 $locManifest = Join-Path $locBundleSrc "_cache_paths.txt"
 $locFiles = @()
 if (Test-Path -LiteralPath $locManifest -PathType Leaf) {
