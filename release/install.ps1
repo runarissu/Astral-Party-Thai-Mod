@@ -124,7 +124,7 @@ if (Test-Path $dllManifest) {
 } else {
     # Fallback to known paths
     $dllPaths = @(
-        "57a198703b66364d5420d39c0d251747\199d1afce04ebab7a45eebc5a6a5863c"
+        "57a198703b66364d5420d39c0d251747\8302f74eb5709ce1eef6099b1e7fe1e3"
     )
 }
 $dllInstalled = 0
