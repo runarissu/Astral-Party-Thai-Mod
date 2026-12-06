@@ -57,35 +57,11 @@
 - เปิดเกมจาก Steam โดยตรงจะเป็นภาษาเดิม เพื่อให้เล่นแบบต้นฉบับได้เสมอ
 - ปุ่มใน launcher: **อัปเดต** (เช็กเวอร์ชันใหม่), **ตรวจไฟล์เกม**, **ตั้งค่า**, **บันทึก**, **โฟลเดอร์เกม**, **ถอนม็อด** (กลับเป็นภาษาเดิม)
 
-## วิธีติดตั้งแบบ ZIP (ขั้นสูง)
-
 ### ข้อกำหนด
 
 - ติดตั้ง **Astral Party V3.3.0** บน Steam (เวอร์ชั่น INT; รวม catalog refresh วันที่ 12 พ.ย. 2026)
 - เคยเปิดเกมอย่างน้อย 1 ครั้ง
 - Windows 10/11
-
-### ขั้นตอนการติดตั้ง
-
-1. ดาวน์โหลด [ZIP v1.4.1](Astral-Party-Thai-Mod-v1.4.1.zip) จาก repository (tagged releases รุ่นก่อนอยู่ที่ [Releases](../../releases))
-2. แตกไฟล์ ZIP ไปยังโฟลเดอร์ใดก็ได้
-3. คลิกขวา `install.bat` → เลือก **"Run as administrator"**
-4. กด **Yes** เมื่อ Windows ถาม UAC (User Account Control)
-5. รอจนกว่าจะเห็นข้อความ **"Installation Complete!"** บนหน้าจอ
-6. ปิดหน้าต่าง installer แล้วเปิดเกมได้เลย
-
-> **หมายเหตุ**: หากติดตั้งม็อดเวอร์ชั่นเก่าแล้ว สามารถติดตั้งทับได้เลย installer จะสำรองไฟล์เดิมเป็น `.original_font` และ `.original.bak` อัตโนมัติ
-
-### ขั้นตอนที่ installer ทำอัตโนมัติ
-
-| Step | งาน | รายละเอียด |
-|------|-----|-----------|
-| 1/6 | ตรวจสอบเกม | เช็คว่าเกมติดตั้งแล้วและค้นหา cache (เกม 3.3.0 ย้าย cache เข้าโฟลเดอร์เกม) |
-| 2/6 | ติดตั้งฟอนต์ | ติดตั้ง `Prompt-Regular.ttf` ลง Windows Fonts |
-| 3/6 | ติดตั้งคำแปล | คัดลอก `clean_thai.tsv` + `localization_Thai.xml` ไปยัง LocalLow |
-| 4/6 | ติดตั้ง DLL + Localization | แพตช์ DLL bundle (font redirect + cache + FairyGUI hook) และ Thai XML |
-| 5/6 | Inject Thai fonts ใน cache | แทนที่ remote-catalog font bundles ด้วย Thai clones |
-| 6/6 | ติดตั้ง TMP font bundles | วาง Thai TMP fonts ใน StreamingAssets |
 
 ## มีอะไรใหม่ใน v1.4.2
 
