@@ -1,5 +1,5 @@
 ﻿# Astral Party Thai Mod v1.4.1 - One-Click Installer
-# Usage: Double-click install.bat
+# Usage: run as Administrator (launched by the launcher)
 # Supports Astral Party 3.3.0+ (INT) — game 3.3.0 moved the Addressables
 # cache from LocalLow into the game installation folder.
 
@@ -34,7 +34,7 @@ function Test-SameFile($a, $b) {
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin -and -not $Check) {
     Write-Host "This installer requires Administrator privileges." -ForegroundColor Red
-    Write-Host "Right-click install.bat and select 'Run as administrator'." -ForegroundColor Yellow
+    Write-Host "Run the launcher (Astral-Party-Thai-v1.4.2.exe) to install the mod." -ForegroundColor Yellow
     exit 1
 }
 
