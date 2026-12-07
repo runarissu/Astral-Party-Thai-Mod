@@ -59,12 +59,6 @@
 
 ปุ่มใน launcher: **อัปเดต**, **ตรวจไฟล์เกม**, **ตั้งค่า**, **บันทึก**, **โฟลเดอร์เกม**, **ถอนม็อด**
 
-## ติดตั้งแบบ ZIP (ขั้นสูง)
-
-1. ดาวน์โหลด ZIP จาก [Releases](../../releases) แล้วแตกไฟล์
-2. คลิกขวา `install.bat` → **Run as administrator**
-3. กด **Yes** ที่หน้าต่าง UAC และรอจนเห็น **"Installation Complete!"**
-
 ## อัปเดตล่าสุด v1.4.2
 
 - Launcher เดียวจบ (`Astral-Party-Thai-v1.4.2.exe`) แทนการติดตั้งด้วยมือ
@@ -76,8 +70,7 @@
 
 ## วิธีถอนการติดตั้ง
 
-- **Launcher:** กดปุ่ม **ถอนม็อด** เพื่อกลับเป็นภาษาเดิม
-- **ZIP:** ลบฟอนต์ `Prompt Regular` ใน Control Panel → Fonts, แล้วใช้ Steam → Properties → Local Files → **Verify integrity of game files**
+กดปุ่ม **ถอนม็อด** ใน launcher เพื่อกลับเป็นภาษาเดิม
 
 ## Known Issues
 
