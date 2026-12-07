@@ -23,6 +23,3 @@ Thumbs.db
 
 # Logs
 *.log
-
-# Local-only logo. hero.jpg is shipped; logo.png is not.
-release/assets/logo.png
