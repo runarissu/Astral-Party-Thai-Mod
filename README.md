@@ -5,7 +5,7 @@
 <h1 align="center">Astral Party Thai Mod</h1>
 
 <p align="center">
-  <strong>ม็อดแปลภาษาไทยสำหรับ Astral Party (星穹派对)</strong>
+  <strong>ม็อดแปลภาษาไทยสำหรับ Astral Party</strong>
 </p>
 
 <p align="center">
