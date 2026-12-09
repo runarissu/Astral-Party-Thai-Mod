@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  รองรับเกมเวอร์ชัน <strong>V3.3.0</strong> (INT) · Mod v1.5.0
+  รองรับเกมเวอร์ชัน <strong>V3.3.0</strong> (INT) · Mod v1.5.1
 </p>
 
 <p align="center">
-  <a href="../../releases/tag/v1.5.0"><strong>ดาวน์โหลด v1.5.0</strong></a>
+  <a href="../../releases/tag/v1.5.1"><strong>ดาวน์โหลด v1.5.1</strong></a>
 </p>
 
 <p align="center">
@@ -47,11 +47,11 @@
 
 ---
 
-## วิธีใช้งาน (แนะนำ)
+## วิธีใช้งาน
 
 **ข้อกำหนด:** Astral Party V3.3.0 (INT) บน Steam, เคยเปิดเกมอย่างน้อย 1 ครั้ง, Windows 10/11
 
-1. ดาวน์โหลด `Astral-Party-Thai-v1.5.0.exe` จาก [Releases](../../releases/tag/v1.5.0)
+1. ดาวน์โหลด `Astral-Party-Thai-v1.5.1.exe` จาก [Releases](../../releases/tag/v1.5.1)
 2. ดับเบิลคลิกไฟล์ แล้วกด **เล่นเกม** (ครั้งแรกจะขอสิทธิ์ผู้ดูแลระบบ)
 3. เกมจะเปิดเป็นภาษาไทย
 
@@ -59,12 +59,12 @@
 
 ปุ่มใน launcher: **อัปเดต**, **ตรวจไฟล์**, **ตั้งค่า**, **บันทึก**, **โฟลเดอร์เกม**, **ถอนม็อด**
 
-## อัปเดตล่าสุด v1.5.0
+## อัปเดตล่าสุด v1.5.1
 
-- บังคับใช้ `Characters-Tone-Style-Guide` ทั่วทั้งเกม: สรรพนาม น้ำเสียง และการเรียกผู้เล่นของตัวละครสอดคล้องกันมากขึ้น
-- แก้ cross-batch voice drift ของตัวละคร เช่น Fanny, Padman, Fen, Alana, Komachi/Kage, A.L., Star Luka, Moses, Zhao และฉาก Souri–Mamushi
-- ทำข้อความระบบบางจุดให้เป็นกลาง และตรวจยืนยันว่าใช้ `ยูเนียนซิตี้` ครบทั้งเกม
-- ผ่าน CSV/QA validation และ rebuild localization/hotupdate payload ล่าสุด
+- รองรับ hotupdate ล่าสุดของเกมที่เปลี่ยน runtime bundle/cache path แม้ Steam build ยังเป็น `25951331`
+- อัปเดต patched runtime bundle และ translation payload ล่าสุด พร้อมคำแปล `Share Clues` เป็น `แชร์คำใบ้`
+- รวมผลการปรับน้ำเสียงตัวละครและความเป็นกลางของข้อความระบบจากงาน localization รอบล่าสุด
+- ผ่าน QA, DLL scope gate, installer check และ smoke test จากผู้ดูแลม็อด
 
 ประวัติเวอร์ชันทั้งหมดดูได้ที่ [Releases](../../releases)
 
