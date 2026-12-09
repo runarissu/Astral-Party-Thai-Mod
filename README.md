@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  รองรับเกมเวอร์ชัน <strong>V3.3.0</strong> (INT) · Mod v1.4.7
+  รองรับเกมเวอร์ชัน <strong>V3.3.0</strong> (INT) · Mod v1.5.0
 </p>
 
 <p align="center">
-  <a href="../../releases/tag/v1.4.7"><strong>ดาวน์โหลด v1.4.7</strong></a>
+  <a href="../../releases/tag/v1.5.0"><strong>ดาวน์โหลด v1.5.0</strong></a>
 </p>
 
 <p align="center">
@@ -51,7 +51,7 @@
 
 **ข้อกำหนด:** Astral Party V3.3.0 (INT) บน Steam, เคยเปิดเกมอย่างน้อย 1 ครั้ง, Windows 10/11
 
-1. ดาวน์โหลด `Astral-Party-Thai-v1.4.7.exe` จาก [Releases](../../releases/tag/v1.4.7)
+1. ดาวน์โหลด `Astral-Party-Thai-v1.5.0.exe` จาก [Releases](../../releases/tag/v1.5.0)
 2. ดับเบิลคลิกไฟล์ แล้วกด **เล่นเกม** (ครั้งแรกจะขอสิทธิ์ผู้ดูแลระบบ)
 3. เกมจะเปิดเป็นภาษาไทย
 
@@ -59,11 +59,12 @@
 
 ปุ่มใน launcher: **อัปเดต**, **ตรวจไฟล์**, **ตั้งค่า**, **บันทึก**, **โฟลเดอร์เกม**, **ถอนม็อด**
 
-## อัปเดตล่าสุด v1.4.7
+## อัปเดตล่าสุด v1.5.0
 
-- เกลาคำแปลภาษาไทยทั้งเกมแบบเต็มรอบ: เนื้อเรื่อง ประวัติตัวละคร คำอธิบายกาชา/ไอเทม/กิจกรรม เป็นภาษาธรรมชาติ อ่านสนุก เข้ากับ vibe ปาร์ตี้อนิเมะ
-- ล็อกศัพท์มาตรฐานเดียวทั้งเกม (Active/Passive Skill, Buff/Debuff, Buffer Shield, Star Disc, First Blood, สกิน, ยูเนียนซิตี้ ฯลฯ)
-- แก้จุดแปลผิดความหมายและข้อความที่ตกหล่นหลายจุด
+- บังคับใช้ `Characters-Tone-Style-Guide` ทั่วทั้งเกม: สรรพนาม น้ำเสียง และการเรียกผู้เล่นของตัวละครสอดคล้องกันมากขึ้น
+- แก้ cross-batch voice drift ของตัวละคร เช่น Fanny, Padman, Fen, Alana, Komachi/Kage, A.L., Star Luka, Moses, Zhao และฉาก Souri–Mamushi
+- ทำข้อความระบบบางจุดให้เป็นกลาง และตรวจยืนยันว่าใช้ `ยูเนียนซิตี้` ครบทั้งเกม
+- ผ่าน CSV/QA validation และ rebuild localization/hotupdate payload ล่าสุด
 
 ประวัติเวอร์ชันทั้งหมดดูได้ที่ [Releases](../../releases)
 
